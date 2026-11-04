@@ -62,11 +62,11 @@ export const site = {
   registration: "",
 
   hours: [
-    { days: "Monday – Sunday", open: "09:00", close: "19:00" },
+    { days: "Monday – Sunday", open: "10:00", close: "19:00" },
   ],
   // schema.org format — keep in sync with the human-readable list above
   hoursSpec: [
-    { days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "09:00", closes: "19:00" },
+    { days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "10:00", closes: "19:00" },
   ],
 
   social: {

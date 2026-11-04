@@ -57,7 +57,7 @@ const ready = Boolean(site.apiBase);
 
   <div class="bf__field bf__slots-field">
     <span class="bf__label">Preferred time <span class="bf__opt">· 45-min slots, Manila</span></span>
-    <p class="bf__slotshint" id="slotsHint">Choose a date, then pick a time. Clinic hours 10:00 AM – 6:00 PM.</p>
+    <p class="bf__slotshint" id="slotsHint">Choose a date, then pick a time. Clinic hours 10:00 AM – 7:00 PM.</p>
     <div class="bf__slots" id="slots" role="radiogroup" aria-label="Available times" hidden></div>
     <p class="bf__slotbadge" id="slotBadge" hidden role="status"></p>
     <input type="hidden" name="slot" id="slotInput" />
@@ -137,7 +137,7 @@ const ready = Boolean(site.apiBase);
       }
     }
 
-    // ── 45-minute slot picker with REAL availability (10:00 AM–6:00 PM Manila) ──
+    // ── 45-minute slot picker with REAL availability (10:00 AM–7:00 PM Manila) ──
     const slotsEl = document.getElementById('slots');
     const slotsHint = document.getElementById('slotsHint');
     const slotInput = document.getElementById('slotInput');

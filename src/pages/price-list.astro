@@ -9,10 +9,9 @@
 // from the sitemap filter, and link it from Header/Footer.
 //
 // >>> SINGLE SOURCE OF PRICES <<<  Update the arrays below and rebuild.
-// Figures ported from "TBF Price List Client" (Vivere Hotel Alabang, 26 Oct 2026):
-// regular single-treatment rates and multi-session packages only. No first-visit
-// promos or combo offers on the site, by request.
-// All prices in PHP.
+// Figures ported from "TBF Price List – Luxe" (Vivere Hotel Alabang, 3 Nov 2026).
+// This is the ONLY place first-visit promos and combos appear on the site — the
+// public treatment pages stay regular-price only (by request). All prices in PHP.
 // ============================================================================
 import Base from '../layouts/Base.astro';
 import { site, messengerLink, telLink } from '../site.config';
@@ -20,48 +19,73 @@ import { site, messengerLink, telLink } from '../site.config';
 const peso = (n: number) => '₱' + n.toLocaleString('en-PH');
 
 // ── Single treatments ─────────────────────────────────────────────────────
-// regular = standard rate per session/area
+// regular = standard rate per session/area · promo = first-visit promo price
 const singles: {
   group: string;
-  items: { name: string; desc: string; regular: number }[];
+  items: { name: string; desc: string; regular: number; promo: number; promoNote: string }[];
 }[] = [
   {
     group: 'Hair & Scalp',
     items: [
-      { name: 'Scalp Detox for Dandruff', desc: 'Deep-cleanse, de-flake & soothe · per session', regular: 12000 },
-      { name: 'PDRN Hair Regrowth (Salmon DNA)', desc: 'Salmon DNA follicle-stimulation therapy · per session', regular: 18500 },
-      { name: 'Exosome Hair Regrowth (Needle-Free)', desc: 'Topical exosome scalp care · no needles · per session', regular: 20000 },
-      { name: 'PRP · Scalp Hair Regrowth or PRP Facial', desc: "Client's own plasma · face or scalp · per session", regular: 22000 },
+      { name: 'Scalp Detox for Dandruff', desc: 'Deep-cleanse, de-flake & soothe · per session', regular: 12000, promo: 799, promoNote: 'First session' },
+      { name: 'PDRN Hair Regrowth (Salmon DNA)', desc: 'Salmon DNA follicle-stimulation therapy · per session', regular: 18500, promo: 1499, promoNote: 'First session' },
+      { name: 'Exosome Hair Regrowth (Needle-Free)', desc: 'Topical exosome scalp care · no needles · per session', regular: 20000, promo: 1299, promoNote: 'First session' },
+      { name: 'PRP · Scalp Hair Regrowth or PRP Facial', desc: "Client's own plasma · face or scalp · per session", regular: 22000, promo: 1999, promoNote: 'One area' },
     ],
   },
   {
-    group: 'Facials & Skin Correction',
+    group: 'Facials',
     items: [
-      { name: 'Hydra Glow Facial', desc: 'Cleanse, exfoliate, extract & hydrate · per session', regular: 12000 },
-      { name: 'Acne Clear Facial', desc: 'Deep cleanse, extraction & calming care · per session', regular: 4500 },
-      { name: 'Chemical Peel', desc: 'Brightening / acne / texture peel · per session', regular: 4000 },
-      { name: 'CO₂ Fractional Laser', desc: 'Scars, pores, texture · full face · per session', regular: 25000 },
-      { name: 'Pico Laser · Non-Invasive Melasma Treatment', desc: 'Melasma, dark spots, uneven tone · customised pigment program · per session', regular: 18000 },
-      { name: 'Warts Removal', desc: 'Superficial growths, after assessment · per area', regular: 8000 },
-      { name: 'Pimple Injection', desc: 'Flattens stubborn pimples fast · per injection', regular: 900 },
+      { name: 'Hydra Glow Facial', desc: 'Cleanse, exfoliate, extract & hydrate · per session', regular: 12000, promo: 999, promoNote: 'First visit' },
+      { name: 'Collagen Facial', desc: 'Firming, plumping collagen treatment · per session', regular: 5000, promo: 599, promoNote: 'First visit' },
+      { name: 'Eyebag Treatment', desc: 'Puffiness, dark circles & tired eyes · per session', regular: 4500, promo: 599, promoNote: 'First visit' },
+      { name: 'Exfoliating Facial', desc: 'Gentle resurfacing for smoother, brighter-looking skin · per session', regular: 3500, promo: 499, promoNote: 'First visit' },
+      { name: 'Acne Clear Facial', desc: 'Deep cleanse, extraction & calming care · per session', regular: 4500, promo: 799, promoNote: 'First visit' },
+    ],
+  },
+  {
+    group: 'Skin Correction',
+    items: [
+      { name: 'Chemical Peel', desc: 'Brightening / acne / texture peel · per session', regular: 4000, promo: 899, promoNote: 'First visit' },
+      { name: 'CO₂ Fractional Laser', desc: 'Scars, pores, texture · full face · per session', regular: 25000, promo: 1499, promoNote: 'First session · full face' },
+      { name: 'Pico Laser · Non-Invasive Melasma Treatment', desc: 'Melasma, dark spots, uneven tone · customised pigment program · per session', regular: 18000, promo: 1299, promoNote: 'First session' },
+      { name: 'Warts Removal', desc: 'Superficial growths, after assessment · per area', regular: 8000, promo: 1499, promoNote: 'Up to 10 small warts · face or neck' },
+      { name: 'Pimple Injection · Full Face (Unlimited)', desc: 'Flattens stubborn pimples · all suitable pimples on the face · per session', regular: 8000, promo: 1999, promoNote: 'Unlimited · full face · first visit' },
     ],
   },
   {
     group: 'Lift, Contour & Body',
     items: [
-      { name: 'HIFU Lift · Jawline & V-line', desc: 'Focused ultrasound · lift & firm · per session', regular: 10000 },
-      { name: 'HIFU Lift · Full Face', desc: 'Full face & jawline · per session', regular: 15000 },
-      { name: 'Exilis Treatment', desc: 'Tightening / contouring · per area', regular: 18000 },
-      { name: 'Radio Frequency (RF)', desc: 'Skin tightening & contour · face or body · per area', regular: 6000 },
-      { name: 'Barbie Slimming Arms', desc: 'Customised upper-arm contour · per session', regular: 15000 },
+      { name: 'HIFU Lift · Jawline & V-line', desc: 'Focused ultrasound · lift & firm · per session', regular: 10000, promo: 1499, promoNote: 'Jawline / V-line' },
+      { name: 'HIFU Lift · Full Face', desc: 'Full face & jawline · per session', regular: 15000, promo: 2999, promoNote: 'Full face' },
+      { name: 'Exilis Treatment', desc: 'Tightening / contouring · per area', regular: 18000, promo: 1499, promoNote: 'One area · arms or tummy' },
+      { name: 'Radio Frequency (RF)', desc: 'Skin tightening & contour · face or body · per area', regular: 6000, promo: 499, promoNote: 'One area · face, arms or tummy' },
+      { name: 'Barbie Slimming Arms', desc: 'Customised upper-arm contour · per session', regular: 15000, promo: 999, promoNote: 'Upper arms · first session' },
+      { name: 'Laser Hair Removal · Underarm', desc: 'Upgraded laser · smooth underarms · per session', regular: 4500, promo: 499, promoNote: 'Underarm · one session' },
     ],
   },
   {
     group: 'Wellness',
     items: [
-      { name: 'Glutathione IV Drip', desc: 'Antioxidant drip, after screening · per session', regular: 6500 },
+      { name: 'Glutathione IV Drip', desc: 'Antioxidant drip, after screening · per session', regular: 6500, promo: 799, promoNote: 'First drip' },
     ],
   },
+];
+
+// ── Combo offers (first-visit price for two+ treatments in one visit) ───────
+// value = sum of the members' regular prices, shown struck through.
+const combos: {
+  name: string; tag: string; parts: [string, number][]; value: number; price: number; bestFor: string;
+}[] = [
+  { name: 'Scalp Reset & Collagen Glow', tag: 'Flake-free scalp, firmer-looking skin', parts: [['Scalp Detox for Dandruff', 12000], ['Collagen Facial', 5000]], value: 17000, price: 1199, bestFor: 'Dandruff, flaky or itchy scalp' },
+  { name: 'Regrow & Bright Eyes', tag: 'Needle-free regrowth plus fresher eyes', parts: [['Exosome Hair Regrowth (needle-free)', 20000], ['Eyebag Treatment', 4500]], value: 24500, price: 1699, bestFor: 'Thinning hair, needle-shy clients' },
+  { name: 'PDRN Regrow & Refresh', tag: 'Follicle boost plus a smooth-skin facial', parts: [['PDRN Hair Regrowth', 18500], ['Exfoliating Facial', 3500]], value: 22000, price: 1799, bestFor: 'Hair fall, weak or fine hair' },
+  { name: 'PRP Hair & Glow', tag: 'Your own plasma for the scalp, collagen for the face', parts: [['PRP · Scalp', 22000], ['Collagen Facial', 5000]], value: 27000, price: 2299, bestFor: 'Early thinning, widening part' },
+  { name: 'Lift & Bright Eyes', tag: 'HIFU jawline lift plus an eyebag treatment', parts: [['HIFU · Jawline & V-line', 10000], ['Eyebag Treatment', 4500]], value: 14500, price: 1899, bestFor: 'Soft jawline, tired-looking eyes' },
+  { name: 'Melasma & Glow', tag: 'Pico for pigment, a calming collagen facial, a glow drip', parts: [['Pico Laser · Melasma', 18000], ['Collagen Facial', 5000], ['Glutathione IV Drip', 6500]], value: 29500, price: 2199, bestFor: 'Melasma, dark spots, dull skin' },
+  { name: 'Acne Rescue', tag: 'Acne care plus unlimited pimple injections', parts: [['Pimple Injection · full face (unlimited)', 8000], ['Acne Clear Facial', 4500]], value: 12500, price: 2399, bestFor: 'Active breakouts, clogged pores' },
+  { name: 'Sculpt & Glow', tag: 'Exilis on one area you choose, plus a glow drip', parts: [['Exilis · arms or tummy', 18000], ['Glutathione IV Drip', 6500]], value: 24500, price: 1999, bestFor: 'Upper arms or tummy' },
+  { name: 'The Better Face', tag: 'Signature experience', parts: [['HIFU · Full Face', 15000], ['Collagen Facial', 5000], ['Eyebag Treatment', 4500], ['Glutathione IV Drip', 6500]], value: 31000, price: 3999, bestFor: 'Special occasions · book 4+ weeks ahead' },
 ];
 
 // ── Session packages (available any time) ───────────────────────────────────
@@ -109,7 +133,7 @@ const packages: {
 ---
 <Base
   title="Price List | The Better Face — Alabang"
-  description="Treatment menu and prices for The Better Face, Alabang: regular single-treatment rates and multi-session packages. Prices in PHP."
+  description="Treatment menu and prices for The Better Face, Alabang: regular rates, first-visit promos, combo offers and multi-session packages. Prices in PHP."
   path="/price-list/"
   noindex={true}
 >
@@ -119,6 +143,7 @@ const packages: {
   <nav class="jump" aria-label="Price list sections">
     <div class="wrap jump__in">
       <a href="#single">Treatments</a>
+      <a href="#combos">Combos</a>
       <a href="#packages">Packages</a>
     </div>
   </nav>
@@ -128,7 +153,7 @@ const packages: {
     <div class="wrap">
       <div class="cat-head">
         <h2>Single Treatments</h2>
-        <p class="small">Our standard rate per session or area. Every treatment starts with a free consultation. Session packages save 25–50% on these regular prices.</p>
+        <p class="small">Per session or area. The teal price is your first-visit promo — one promo per treatment, first visit only — with the regular rate beneath it. Packages save 25–50% on regular prices.</p>
       </div>
 
       {singles.map((grp) => (
@@ -140,9 +165,12 @@ const packages: {
                 <div class="item__info">
                   <span class="item__name">{it.name}</span>
                   <span class="item__desc">{it.desc}</span>
+                  <span class="item__note">{it.promoNote}</span>
                 </div>
                 <div class="item__price">
-                  <span class="item__reg-now">{peso(it.regular)}</span>
+                  <span class="item__plabel">first visit</span>
+                  <span class="item__promo">{peso(it.promo)}</span>
+                  <span class="item__reg">{peso(it.regular)}</span>
                 </div>
               </li>
             ))}
@@ -151,16 +179,57 @@ const packages: {
       ))}
 
       <div class="notes">
-        <div class="notes__item"><strong>Consultation first.</strong> Every treatment follows a free consultation. Our clinician assesses suitability for IV drips, PRP, PDRN, lasers and wart removal.</div>
-        <div class="notes__item"><strong>Results vary.</strong> Treatments help improve the appearance of skin, scalp and body concerns. Individual results and the number of sessions needed vary.</div>
-        <div class="notes__item"><strong>Needle-free exosomes.</strong> Our exosome scalp treatment is topical and needle-free.</div>
-        <div class="notes__item"><strong>Booking.</strong> Message us your name and mobile number. No deposit needed — we'll send a booking card and reminders.</div>
+        <div class="notes__item"><strong>Consultation first.</strong> Every treatment begins with a free assessment by a licensed clinician — for IV drips, PRP, PDRN, lasers and wart removal especially.</div>
+        <div class="notes__item"><strong>Results vary.</strong> Treatments improve the appearance of skin, scalp and body. The number of sessions needed differs from person to person.</div>
+        <div class="notes__item"><strong>Needle-free exosomes.</strong> Our exosome scalp therapy is topical and needle-free.</div>
+        <div class="notes__item"><strong>Booking.</strong> Book online or by message. No deposit — we send a booking card and reminders.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ Combo offers ░░ -->
+  <section class="section sunken" id="combos">
+    <div class="wrap">
+      <div class="cat-head">
+        <h2>Combo Offers</h2>
+        <p class="small">
+          Two or more treatments, one visit, one price. Combo prices are for your
+          first visit; “value” is what the same treatments cost separately.
+        </p>
+      </div>
+
+      <div class="grid g-2 g-3 combos">
+        {combos.map((c) => (
+          <article class="combo" data-reveal>
+            <header class="combo__head">
+              <h3 class="combo__name">{c.name}</h3>
+              <p class="combo__tag">{c.tag}</p>
+            </header>
+            <ul class="combo__parts">
+              {c.parts.map((p) => (
+                <li><span>{p[0]}</span><span class="combo__partp">{peso(p[1])}</span></li>
+              ))}
+              <li class="combo__value"><span>Value</span><span class="combo__partp">{peso(c.value)}</span></li>
+            </ul>
+            <div class="combo__price">
+              <span class="combo__plabel">Combo price</span>
+              <span class="combo__pval">{peso(c.price)}</span>
+            </div>
+            <p class="combo__best"><span>Best for</span> {c.bestFor}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="notes">
+        <div class="notes__item"><strong>One promo per treatment.</strong> A treatment already availed as a single promo can't be taken again in a combo, and vice versa. One session of each treatment.</div>
+        <div class="notes__item"><strong>Clinician-planned.</strong> Treatments are done in a safe order on the same day, or within 14 days where your clinician advises.</div>
+        <div class="notes__item"><strong>First visit only.</strong> One combo per client. Not combinable with other promos or discounts.</div>
       </div>
     </div>
   </section>
 
   <!-- ░░ Session packages ░░ -->
-  <section class="section sunken" id="packages">
+  <section class="section" id="packages">
     <div class="wrap">
       <div class="cat-head">
         <h2>Session Packages</h2>
@@ -204,8 +273,9 @@ const packages: {
       ))}
 
       <div class="notes">
-        <div class="notes__item"><strong>Easy payment.</strong> 0% instalment via credit card on packages ₱5,000 and up (3 months) and ₱15,000 and up (6 months).</div>
-        <div class="notes__item"><strong>Validity.</strong> Sessions are valid for 12 months from purchase. Packages are non-transferable and non-refundable once started.</div>
+        <div class="notes__item"><strong>Easy payment.</strong> 0% instalment by credit card: 3 months on packages ₱5,000 and up, 6 months on ₱15,000 and up.</div>
+        <div class="notes__item"><strong>Validity.</strong> Sessions are valid 12 months from purchase. Non-transferable, non-refundable once started.</div>
+        <div class="notes__item"><strong>Credit from first visit.</strong> Your first-visit promo or combo is deducted when you buy a package within 7 days.</div>
       </div>
     </div>
   </section>
@@ -236,7 +306,7 @@ const packages: {
 
 <style>
   /* anchors clear the sticky site header + sticky jump index */
-  #single, #packages { scroll-margin-top: 120px; }
+  #single, #combos, #packages { scroll-margin-top: 120px; }
 
   /* ── Slim sticky section index ───────────────────────────────── */
   .jump {
@@ -275,11 +345,44 @@ const packages: {
   .item__info { min-width: 0; }
   .item__name { display: block; font-weight: 600; font-size: 1rem; color: var(--charcoal); line-height: 1.4; }
   .item__desc { display: block; font-size: var(--f-small); color: var(--text-muted); line-height: 1.6; margin-top: .25rem; max-width: 46ch; }
-  .item__price { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; min-width: 6rem; }
-  .item__reg-now {
-    font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.55rem; color: var(--deep-teal);
-    line-height: 1.15; white-space: nowrap;
+  .item__note {
+    display: inline-block; margin-top: .5rem; font-size: var(--f-micro); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ocean-teal); background: var(--surface-sunken); padding: .2rem .5rem; border-radius: 2px; line-height: 1.5;
   }
+  .item__price { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; min-width: 6rem; }
+  .item__plabel { font-size: var(--f-micro); letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); line-height: 1; }
+  .item__promo {
+    font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.55rem; color: var(--ocean-teal);
+    line-height: 1.15; white-space: nowrap; margin-top: .15rem;
+  }
+  .item__reg {
+    font-size: var(--f-small); color: var(--text-muted); white-space: nowrap; margin-top: .1rem;
+    text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  }
+
+  /* ── Combo cards ──────────────────────────────────────────────── */
+  .combos { align-items: stretch; }
+  .combo {
+    background: var(--surface-raised); border: 1px solid var(--line);
+    padding: clamp(var(--s3), 4vw, var(--s4)); display: flex; flex-direction: column;
+    transition: transform .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s;
+  }
+  .combo:hover { transform: translateY(-3px); box-shadow: 0 34px 60px -46px rgba(11,79,89,.5); }
+  .combo__name { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.35rem; color: var(--deep-teal); line-height: 1.15; }
+  .combo__tag { font-size: var(--f-small); color: var(--text-muted); margin-top: .3rem; }
+  .combo__parts { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: .5rem; }
+  .combo__parts li { display: flex; justify-content: space-between; gap: var(--s2); font-size: var(--f-small); color: var(--charcoal); line-height: 1.5; }
+  .combo__partp { color: var(--text-muted); white-space: nowrap; }
+  .combo__value { border-top: 1px solid var(--line-soft); padding-top: .55rem; margin-top: .25rem; font-weight: 600; }
+  .combo__value .combo__partp { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-muted) 55%, transparent); }
+  .combo__price {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2);
+    margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid rgba(201,166,107,.5);
+  }
+  .combo__plabel { font-size: var(--f-micro); letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+  .combo__pval { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.85rem; color: var(--ocean-teal); line-height: 1; }
+  .combo__best { font-size: var(--f-small); color: var(--text-muted); margin-top: var(--s3); line-height: 1.6; }
+  .combo__best span { display: inline-block; font-weight: 700; color: var(--deep-teal); text-transform: uppercase; letter-spacing: .14em; font-size: var(--f-micro); margin-right: .45rem; }
 
   /* ── Package tables ───────────────────────────────────────────── */
   .pgroup { margin-bottom: var(--s5); }
@@ -329,7 +432,8 @@ const packages: {
     .book p, .book .lede, .book .disclaimer { color: var(--charcoal) !important; }
     .section, .section--tight { padding-block: var(--s3); }
     .sunken { background: #fff !important; }
-    .tgroup, .pgroup, .ptable tbody tr { break-inside: avoid; }
+    .combo:hover { transform: none; box-shadow: none; }
+    .tgroup, .pgroup, .combo, .ptable tbody tr { break-inside: avoid; }
     a[href]::after { content: ''; }
   }
 </style>
