@@ -5,7 +5,7 @@ metaDescription: "An intravenous glutathione wellness drip, with formulation and
 group: "Wellness"
 category: "Wellness"
 summary: "An intravenous wellness drip containing glutathione, an antioxidant involved in the body's natural antioxidant processes. Assessed before administration."
-priceFrom: 6500
+priceFrom: 8000
 priceUnit: session
 duration: "30–60 minutes"
 course: "By plan, after assessment"

@@ -5,7 +5,7 @@ metaDescription: "A treatment for under-eye puffiness, dark circles and tired-lo
 group: "Skin"
 category: "Aesthetics"
 summary: "A treatment for the under-eye area — puffiness, dark circles and a tired look — with the approach matched to what is actually causing it."
-priceFrom: 4500
+priceFrom: 5000
 priceUnit: session
 duration: "30–45 minutes"
 course: "Often a short series, reviewed as you go"

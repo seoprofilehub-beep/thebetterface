@@ -5,7 +5,7 @@ metaDescription: "A controlled exfoliating peel that lifts dull, damaged surface
 group: "Skin"
 category: "Dermatology"
 summary: "A controlled exfoliating treatment that removes damaged surface cells to reveal smoother, brighter skin — with the strength matched to you."
-priceFrom: 4000
+priceFrom: 12300
 priceUnit: session
 duration: "30–45 minutes"
 course: "Often a short course, 2–4 weeks apart"

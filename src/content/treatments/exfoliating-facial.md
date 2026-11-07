@@ -5,7 +5,7 @@ metaDescription: "A gentle resurfacing facial that lifts dull surface skin for a
 group: "Skin"
 category: "Aesthetics"
 summary: "A gentle resurfacing facial that lifts away dull, rough surface cells to reveal smoother, brighter-looking skin — with little to no downtime."
-priceFrom: 3500
+priceFrom: 5000
 priceUnit: session
 duration: "30–45 minutes"
 course: "Monthly, or as part of a glow routine"

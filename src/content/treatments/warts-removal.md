@@ -5,7 +5,7 @@ metaDescription: "Targeted removal of suitable superficial warts and skin growth
 group: "Skin"
 category: "Dermatology"
 summary: "Targeted removal of suitable superficial skin growths within a defined area, with the method chosen for the type, size and location."
-priceFrom: 8000
+priceFrom: 10000
 priceUnit: area
 duration: "15–30 minutes per area"
 course: "Often one visit; some lesions need review"

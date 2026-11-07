@@ -1,10 +1,10 @@
 ---
 title: "HIFU Lift"
 seoTitle: "HIFU Lift | Non-Surgical Skin Tightening | The Better Face"
-metaDescription: "HIFU at The Better Face: focused ultrasound to firm the jawline, V-line and full face without surgery. Delivered by a licensed clinician."
+metaDescription: "HIFU at The Better Face: focused ultrasound to firm and lift the jawline and V-line without surgery. Delivered by a licensed clinician."
 group: "Skin"
 category: "Aesthetics"
-summary: "Focused ultrasound delivered beneath the skin to support collagen and improve firmness, lift and facial contour — without surgery or injectables. For the jawline and V-line, or the full face."
+summary: "Focused ultrasound delivered beneath the skin to support collagen and improve firmness, lift and contour along the jawline and V-line — without surgery or injectables."
 priceFrom: 10000
 priceUnit: session
 duration: "60–90 minutes"
@@ -47,12 +47,11 @@ the months that follow.
 It remodels collagen slowly, so the result builds rather than appears. Anyone
 promising an instant facelift from a machine is overselling it.
 
-## Jawline or full face?
+## What it targets
 
-HIFU can be focused on the **jawline and V-line** to sharpen definition and soften
-early jowling, or run across the **full face and jawline** when you want an all-over
-lift. Which suits your skin — and the depth and energy the device is set to — is a
-clinical call your clinician makes at your free consultation, not a fixed setting.
+HIFU here is focused on the **jawline and V-line** to sharpen definition and soften
+early jowling. How much is treated — and the depth and energy the device is set to — is
+a clinical call your clinician makes at your free consultation, not a fixed setting.
 
 ## What to expect
 
