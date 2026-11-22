@@ -40,9 +40,8 @@ const treatmentNames = (await getCollection('treatments', ({ data }) => !data.dr
   .sort((a, b) => a.data.order - b.data.order)
   .map((t) => t.data.title);
 
-const peso = (n: number) => '₱' + n.toLocaleString('en-PH');
 const facts = [
-  { k: 'Price',    v: d.priceFrom ? `From ${peso(d.priceFrom)}` : 'On consultation' },
+  { k: 'Consultation', v: 'Free' },
   { k: 'Session',  v: d.duration },
   { k: 'Course',   v: d.course },
   { k: 'Downtime', v: d.downtime },
@@ -91,7 +90,6 @@ const photos: GalleryPhoto[] = own.length ? own : [
   serviceName={d.title}
   serviceDescription={d.summary}
   serviceType={d.category}
-  price={d.priceFrom}
   viewContent={{ name: d.title, category: d.group, id: entry.id }}
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -147,16 +145,6 @@ const photos: GalleryPhoto[] = own.length ? own : [
       <article class="prose" data-reveal><Content /></article>
 
       <aside class="aside">
-        {d.priceFrom && (
-          <div class="aside__price" data-reveal>
-            <span class="eyebrow">Price</span>
-            <p class="aside__priceline">
-              <span class="aside__now">{peso(d.priceFrom)}</span>
-              <span class="aside__unit">/ {d.priceUnit}</span>
-            </p>
-            <p class="aside__price-reg">Packages save 25–50% on the regular price · full price quoted at your consultation</p>
-          </div>
-        )}
         <div class="aside__card" data-reveal data-reveal-delay="1">
           <span class="eyebrow">Book</span>
           <h2 class="aside__h">Start with a consultation</h2>
@@ -332,7 +320,6 @@ const photos: GalleryPhoto[] = own.length ? own : [
               title={t.data.title}
               summary={t.data.summary}
               category={t.data.category}
-              priceFrom={t.data.priceFrom}
               duration={t.data.duration}
               image={t.data.image}
             />
@@ -432,12 +419,6 @@ const photos: GalleryPhoto[] = own.length ? own : [
   .prose :global(strong){color:var(--deep-teal);font-weight:600}
 
   .aside{display:grid;gap:var(--s3);position:sticky;top:96px}
-  .aside__price{background:var(--surface-raised);padding:var(--s4);border-top:2px solid var(--champagne)}
-  .aside__priceline{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
-  .aside__now{font-family:'Playfair Display',serif;font-size:2rem;line-height:1;color:var(--deep-teal)}
-  .aside__unit{font-size:.8125rem;color:var(--charcoal)}
-  .aside__price-reg{font-size:.75rem;line-height:1.6;color:var(--text-muted);
-    margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line)}
   .aside__card{background:var(--surface-raised);padding:var(--s4);border-top:2px solid var(--accent)}
   .aside__h{font-size:1.4rem;margin:.6rem 0 .7rem}
   /* Narrow 330px column: slimmer side padding keeps the label on one line. */

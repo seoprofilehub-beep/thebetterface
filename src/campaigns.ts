@@ -51,7 +51,7 @@ export const campaigns: Campaign[] = [
       { t: 'Written plan and price', d: 'You leave the consultation knowing the number of sessions and the total cost. Nothing is added later.' },
       { t: 'We will tell you no', d: 'If your pigmentation will not clear, we say so at the consultation rather than after four sessions.' },
     ],
-    priceLine: 'Consultation ₱1,000 — credited against your first treatment. Treatment pricing quoted at consultation.',
+    priceLine: 'You leave your consultation with a written plan and quote. Nothing is added later.',
     availability: '',
     faqs: [
       { q: 'How many sessions will I need?', a: 'Most pigmentation courses run three to six sessions, four weeks apart. Your clinician will give you a number at consultation based on what they see, not an average.' },
@@ -77,7 +77,7 @@ export const campaigns: Campaign[] = [
       { t: 'Honest about the ceiling', d: 'Significant laxity gets a better result from surgery. If that is you, we will say so and refer you.' },
       { t: 'No downtime', d: 'Mild tenderness for a few days. You can go back to work the same afternoon.' },
     ],
-    priceLine: 'Consultation ₱1,000 — credited against treatment. HIFU and Exilis quoted by area at consultation.',
+    priceLine: 'HIFU and Exilis are quoted by area at your consultation, in a written plan. Nothing is added later.',
     availability: '',
     faqs: [
       { q: 'Does it hurt?', a: 'You will feel heat and a deep prickling as the energy is delivered. Most people describe it as uncomfortable rather than painful, and it stops the moment the session ends.' },

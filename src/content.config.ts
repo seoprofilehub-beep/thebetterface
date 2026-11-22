@@ -16,8 +16,8 @@ const treatments = defineCollection({
     category: z.enum(['Aesthetics', 'Dermatology', 'Laser', 'Body', 'Wellness', 'Hair Removal', 'Hair Restoration', 'Scalp']),
     summary: z.string(),
     /** Regular (standing) price per session or area, from the Treatment Menu.
-     *  The headline price on cards and the treatment page, and the schema.org
-     *  offer. Null → "Price on consultation". */
+     *  NOT shown on the site — prices were removed site-wide (Nov 2026); kept as
+     *  dormant data so pricing can be restored later without re-entering it. */
     priceFrom: z.number().nullable(),
     /** Unit shown after prices on the page: per session, area or pimple. */
     priceUnit: z.enum(['session', 'area', 'pimple']).default('session'),
