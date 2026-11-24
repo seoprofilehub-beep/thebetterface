@@ -1,7 +1,7 @@
 ---
 title: "PDRN Hair Regrowth (Salmon DNA)"
-seoTitle: "PDRN Hair Regrowth (Salmon DNA) | Thinning Hair | The Better Face"
-metaDescription: "A regenerative scalp therapy using PDRN polynucleotides, purified from salmon DNA, to support thinning hair within a regrowth plan. Assessed first."
+seoTitle: "PDRN Hair Treatment in Alabang | Salmon DNA | The Better Face"
+metaDescription: "PDRN (salmon DNA) scalp therapy in Alabang for thinning hair, delivered as part of a hair-regrowth plan after a clinician assesses your scalp."
 group: "Hair"
 category: "Hair Restoration"
 summary: "A regenerative scalp therapy powered by PDRN — polynucleotides purified from salmon DNA — to support a healthier scalp and the appearance of thinning hair, as part of a considered regrowth plan."
@@ -39,28 +39,54 @@ photos:
 
 ## What it actually does
 
-PDRN stands for polydeoxyribonucleotide — long chains of purified DNA, drawn from
-salmon, whose building blocks are remarkably compatible with human skin and scalp.
-These polynucleotides are the same regenerative molecule behind the premium
-"salmon DNA" treatments made famous in Korean aesthetics.
+PDRN stands for polydeoxyribonucleotide: chains of purified DNA fragments drawn from
+salmon. These polynucleotides are the same family of ingredient behind the "salmon DNA"
+treatments that became popular in Korean aesthetics.
 
-On the scalp, we use it as a follicle-stimulation therapy: the aim is to support a
-healthier environment around the follicle — the conditions in which existing hair is
-more likely to hold and thicken. It is designed as one part of a hair-regrowth plan,
-not a stand-alone fix.
+On the scalp, it is used as a follicle-support therapy. The aim is a healthier
+environment around the follicle, the conditions in which existing hair is more likely
+to hold and thicken. It is designed as one part of a hair-regrowth plan, not a
+stand-alone fix.
 
 We assess the scalp and the pattern of thinning first, because the therapy supports
 follicles that are still active. It cannot bring back hair where the follicle is no
 longer there.
 
+## Who it is for
+
+Early to moderate thinning you want to slow, such as a widening part, a thinner
+ponytail or a receding hairline that is still changing. It suits men and women, and
+people already building a wider hair plan.
+
 ## What to expect
 
-A course over several months, delivered to a plan we set with you and review as we
-go. Any change is gradual and is measured against a clear starting point, so progress
-is honest rather than flattering photography.
+Sessions of 45 to 60 minutes, delivered as a course over several months to a plan we set
+with you and review as we go. Your scalp may feel mildly sensitive for a day or so. Any
+change is gradual and measured against a clear starting point, with photos taken in the
+same conditions, so progress is honest rather than flattering.
 
 ## Before we treat
 
-PDRN scalp therapy starts after a consultation. We will tell you plainly whether it
-is likely to help in your case, and if another approach — or none — would serve you
-better, we will say so.
+PDRN scalp therapy starts after a consultation. Hair loss has many causes, including
+genetics, stress, hormones, nutrition and thyroid problems. Where something medical may
+be behind it, we will suggest checking that first. If another approach, or none, would
+serve you better, we will say so.
+
+## Questions we are often asked
+
+### PDRN or exosomes for hair loss?
+
+Both aim to support the scalp around active follicles. PDRN is delivered into the scalp.
+[Exosome Hair Regrowth](/treatments/hair-regrowth-exosomes/) is applied topically and is
+entirely needle-free. We will recommend one, or a combination, after seeing your scalp.
+
+### When will I see results?
+
+Hair grows slowly, so changes are judged over months, not weeks. Many plans review
+progress at around three months.
+
+### Do I need to stop my current hair products?
+
+Usually not. Tell us what you use, including minoxidil or supplements, so we can build
+the plan around it. A clean scalp helps, and some plans start with a
+[scalp detox](/treatments/scalp-anti-dandruff/).

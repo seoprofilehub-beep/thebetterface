@@ -1,7 +1,7 @@
 ---
 title: "Pico Laser · Non-Invasive Melasma Treatment"
-seoTitle: "Pico Laser Melasma Treatment | Dark Spots & Uneven Tone | The Better Face"
-metaDescription: "A gentle Pico laser program for melasma, dark spots and uneven tone, customised to your skin, with minimal downtime. The Better Face."
+seoTitle: "Pico Laser Melasma Treatment in Alabang | The Better Face"
+metaDescription: "A gentle Pico laser program in Alabang for melasma, dark spots and uneven skin tone, tailored to your skin, with minimal downtime. Free consultation."
 group: "Skin"
 category: "Laser"
 summary: "A gentle, non-invasive Pico laser program to improve melasma, dark spots and uneven tone — tailored to your skin, with minimal downtime."
@@ -39,22 +39,57 @@ photos:
 
 ## What it actually does
 
-Melasma is stubborn, hormone-driven and easily made worse by heat and aggressive
-lasering. So this is a deliberately gentle, layered program — the aim is to calm the
-pigment and even the tone with minimal provocation, rather than force a fast result
-that rebounds darker.
+Melasma is stubborn, driven by hormones and easily made worse by heat and aggressive
+lasers. So this is a deliberately gentle, layered program. Pico laser delivers energy in
+extremely short pulses that break up pigment with less heat than older lasers, and the
+aim is to calm the pigment and even out tone without provoking the skin. A fast,
+forceful result that comes back darker is the thing we are working to avoid.
 
-The exact approach is customised to your skin, because melasma behaves differently
-from person to person and from sun-damage pigmentation.
+The exact approach is set for your skin. Melasma behaves differently from person to
+person, and differently again from sun spots or the dark marks left by pimples.
+
+## Who it is for
+
+Melasma and hormonal pigmentation, dark patches across the cheeks, forehead or upper
+lip, sun spots and uneven tone. It suits anyone who wants their pigment managed
+carefully rather than blasted.
 
 ## What to expect
 
-Steady improvement over weeks and months, not days. We will be honest that melasma is
-managed rather than cured — it can return with sun, heat and hormones, and holding a
-result takes maintenance and diligent SPF.
+Sessions of 30 to 45 minutes with little to no downtime. Skin may look slightly pink for
+a short while. Improvement is steady over weeks and months, not days, which is why this
+runs as a managed program rather than a single session.
+
+We will also be honest that melasma is managed rather than cured. It can return with
+sun, heat and hormonal changes, and holding a result takes maintenance.
 
 ## The part that does the work
 
-Daily SPF 50 and sun avoidance are not aftercare here — they are the treatment.
-Without them, any in-clinic work is undone. We would rather set that expectation up
-front than watch a good result fade.
+Daily SPF 50 and sun avoidance are not aftercare here. They are the treatment. Without
+them, any in-clinic work is undone. Reapply sunscreen through the day, wear a hat
+outdoors, and be wary of heat from saunas or long cooking sessions, which can also
+darken melasma.
+
+## Questions we are often asked
+
+### Can melasma be removed permanently?
+
+No one can honestly promise that. Melasma can be lightened and kept under control, but
+it tends to come back if the triggers return. A good plan includes maintenance from the
+start.
+
+### How many sessions will I need?
+
+It depends on how deep and how widespread the pigment is. We map out a program at your
+consultation and review it as we go, rather than quoting a fixed number up front.
+
+### Is Pico laser better than a chemical peel for melasma?
+
+They do different jobs. Peels can help some pigmentation, but melasma is easily
+irritated, so we choose carefully. Sometimes a gentle [chemical peel](/treatments/chemical-peel/)
+is part of the plan. Often it is not.
+
+### What about dark marks left by pimples?
+
+Those are a different kind of pigmentation and usually respond more easily. We will
+tell you which you have at the assessment.

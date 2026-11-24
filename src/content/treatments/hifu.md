@@ -1,7 +1,7 @@
 ---
 title: "HIFU Lift"
-seoTitle: "HIFU Lift | Non-Surgical Skin Tightening | The Better Face"
-metaDescription: "HIFU at The Better Face: focused ultrasound to firm and lift the jawline and V-line without surgery. Delivered by a licensed clinician."
+seoTitle: "HIFU Face Lift in Alabang | Non-Surgical | The Better Face"
+metaDescription: "HIFU in Alabang: focused ultrasound to firm and lift the jawline and V-line without surgery or injectables, set by a licensed clinician. Free consultation."
 group: "Skin"
 category: "Aesthetics"
 summary: "Focused ultrasound delivered beneath the skin to support collagen and improve firmness, lift and contour along the jawline and V-line — without surgery or injectables."
@@ -39,29 +39,56 @@ photos:
 
 ## What it actually does
 
-HIFU sends focused ultrasound energy to a set depth beneath the skin — the same
-support layer a surgeon works on — without breaking the surface. That controlled
-heat prompts the skin to lay down new collagen, which is what firms and lifts over
-the months that follow.
+HIFU (high-intensity focused ultrasound) sends ultrasound energy to a set depth beneath
+the skin, including the supportive layer a surgeon works on in a facelift, without
+breaking the surface. That controlled heat prompts the skin to lay down new collagen,
+which is what firms and lifts over the months that follow.
 
-It remodels collagen slowly, so the result builds rather than appears. Anyone
-promising an instant facelift from a machine is overselling it.
+It remodels collagen slowly, so the result builds rather than appears. Anyone promising
+an instant facelift from a machine is overselling it.
 
 ## What it targets
 
-HIFU here is focused on the **jawline and V-line** to sharpen definition and soften
-early jowling. How much is treated — and the depth and energy the device is set to — is
-a clinical call your clinician makes at your free consultation, not a fixed setting.
+HIFU here is focused on the **jawline and V-line**: sharpening definition and softening
+early jowling. How much is treated, and the depth and energy the device is set to, is a
+clinical decision your clinician makes at your free consultation, not a fixed setting.
+
+## Who it is for
+
+Early to moderate skin laxity, a softening jawline and mild jowling, usually from the
+late twenties onwards. It suits people who want some lift without surgery, fillers or
+threads.
 
 ## What to expect
 
-A single session for most faces, delivered by a clinician who sets the depth and
-energy for your skin — that is a clinical decision, not a fixed setting. You will
-feel heat and a deep prickling during treatment, and mild tenderness for a few days
-after.
+A single session for most faces, lasting 60 to 90 minutes. You will feel heat and a deep
+prickling in pulses during treatment. Mild tenderness or a slight swelling for a few
+days afterwards is normal. Most people go straight back to their day.
+
+We review your result at twelve weeks, because that is when the collagen change shows.
 
 ## When we say no
 
-If your laxity is significant, surgery gives a better result and we will refer you
-rather than take the booking. We review your result at twelve weeks, because that is
-when the collagen change actually shows.
+If your laxity is significant, surgery gives a better result, and we will tell you so
+rather than take the booking. Fillers, implants or metal in the treatment area, active
+infection and pregnancy also mean HIFU is not right for now.
+
+## Questions we are often asked
+
+### How long do HIFU results last?
+
+Results vary, but many people find the effect lasts around a year before they choose a
+top-up. Skin keeps ageing naturally, so maintenance is part of the plan.
+
+### Does HIFU hurt?
+
+It is uncomfortable rather than painful for most people, strongest over bony areas along
+the jaw. The clinician can adjust the settings as you go.
+
+### HIFU or radio frequency?
+
+HIFU reaches deeper and suits lifting along the jawline in a single session.
+[Radio frequency](/treatments/radio-frequency/) works more superficially, with no
+discomfort, over a course of sessions. Some plans use both. For skin quality rather than
+lift, a [Collagen Facial](/treatments/collagen-facial/) or
+[Rejuran](/treatments/rejuran-eye/) may fit better.

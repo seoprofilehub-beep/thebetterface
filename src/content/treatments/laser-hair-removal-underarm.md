@@ -1,7 +1,7 @@
 ---
 title: "Laser Hair Removal · Underarm"
-seoTitle: "Underarm Laser Hair Removal | The Better Face"
-metaDescription: "Upgraded laser hair removal for smoother underarms, delivered as a course by a licensed clinician, with suitability assessed first. The Better Face, Alabang."
+seoTitle: "Underarm Laser Hair Removal in Alabang | The Better Face"
+metaDescription: "Underarm laser hair removal in Alabang: quick sessions as a course to reduce hair for smoother underarms, set for your skin by a licensed clinician."
 group: "Wellness"
 category: "Hair Removal"
 summary: "Upgraded laser hair removal for the underarms — a course of sessions to reduce hair and leave the area smoother, delivered by a licensed clinician."
@@ -26,21 +26,52 @@ imageAlt: "A clinician treating a client's underarm with a laser hair-removal ha
 
 Laser hair removal targets the pigment in the hair to reduce regrowth over a course of
 sessions, leaving the underarms smoother and lower-maintenance than shaving or waxing.
-Hair grows in cycles, which is why it is treated across several sessions rather than
-cleared in one.
+Hair grows in cycles, and the laser only affects hairs in the active growth phase. That
+is why it is treated over several sessions rather than cleared in one.
 
-We use an upgraded laser and set it for your skin and hair — that is a clinical
-decision, made after we assess the area.
+We use an upgraded laser and set it for your skin and hair. That is a clinical decision,
+made after we assess the area.
+
+## Who it is for
+
+Anyone tired of shaving or waxing their underarms, ingrown hairs, and stubble shadow. It
+works best on dark hair. Very light, grey or red hair has little pigment for the laser to
+target, and we will tell you if that applies to you.
 
 ## What to expect
 
-A quick, comfortable session with no downtime — most people feel warmth and a light
-snapping sensation as the laser works. Hair sheds over the following days and thins
-across the course; results and the number of sessions needed vary from person to
-person.
+A quick session of 15 to 30 minutes with no downtime. Most people feel warmth and a light
+snapping sensation. Treated hair sheds over the next one to two weeks and thins across the
+course, with sessions a few weeks apart. Results and the number of sessions needed vary
+from person to person.
 
-## Before we treat
+## Before your session
 
-We assess your skin and hair first, because laser works differently across skin tones
-and hair types, and patch-test where needed. If laser is not the right fit for you, we
-will say so rather than start a course that will not deliver.
+- Shave the area a day before. Do not wax, pluck or thread for several weeks before and
+  during the course, because the laser needs the root in place.
+- Avoid tanning the area, and skip deodorant on the day.
+- We assess your skin and hair and patch-test where needed.
+
+## Aftercare
+
+Mild redness settles within hours. Skip deodorant, hot showers and the gym for the rest
+of the day, and avoid sun on the area.
+
+## Questions we are often asked
+
+### Is laser hair removal permanent?
+
+It gives long-term hair reduction rather than guaranteed permanent removal. Most people
+see much less, and finer, hair after a full course. Occasional maintenance sessions keep
+it that way.
+
+### Does it lighten dark underarms?
+
+Laser hair removal targets hair, not skin colour. Many people find their underarms look
+smoother and less shadowed once shaving stops, but darkened skin itself needs a different
+treatment, which we can discuss.
+
+### Is it safe for morena skin?
+
+Yes, with the right settings. Laser works differently across skin tones, which is why
+your skin is assessed and the laser set for you before the course starts.

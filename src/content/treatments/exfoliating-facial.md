@@ -1,7 +1,7 @@
 ---
 title: "Exfoliating Facial"
-seoTitle: "Exfoliating Facial | Smoother, Brighter Skin | The Better Face"
-metaDescription: "A gentle resurfacing facial that lifts dull surface skin for a smoother, brighter look, with little downtime. Assessed first at The Better Face, Alabang."
+seoTitle: "Exfoliating Facial in Alabang | The Better Face"
+metaDescription: "A gentle exfoliating facial in Alabang that lifts dull, rough surface skin for a smoother, brighter complexion, with little to no downtime. Assessed first."
 group: "Skin"
 category: "Aesthetics"
 summary: "A gentle resurfacing facial that lifts away dull, rough surface cells to reveal smoother, brighter-looking skin — with little to no downtime."
@@ -24,22 +24,48 @@ imageAlt: "A clinician performing an exfoliating facial on a client lying back i
 
 ## What it actually does
 
-An exfoliating facial lifts away the dull, rough layer of dead surface cells that
-builds up and leaves skin looking tired. Clearing it reveals the fresher skin beneath,
-so the complexion looks smoother and brighter and whatever you use at home works on a
-cleaner surface.
+Dead surface cells build up over time and leave skin looking flat, rough and tired. An
+exfoliating facial lifts that layer away, so the fresher skin beneath shows through and
+the complexion looks smoother and brighter. It also means whatever you use at home is
+working on a cleaner surface.
 
 It is a gentle refresh, not a resurfacing laser or a deep peel. For scarring, pigment
 or texture that needs more, we will point you to the treatment that actually addresses
 it.
 
+## Who it is for
+
+Skin that looks dull or uneven, feels rough to the touch, or has stopped responding to
+your usual routine. It is a good fit if you want visible freshness without the flaking
+of a [chemical peel](/treatments/chemical-peel/).
+
 ## What to expect
 
-A comfortable session with little to no downtime — skin may look lightly flushed for a
-short while, then fresh and smooth. It suits a workday or the day before an event, and
-the glow is best kept up with a regular rhythm rather than one visit.
+A comfortable session of 30 to 45 minutes. Skin may look lightly flushed for a short
+while, then fresh and smooth. It suits a workday or the day before an event, and the
+results are best kept up with a regular rhythm, often monthly, rather than one visit.
 
 ## Aftercare
 
-SPF 50 every morning — freshly exfoliated skin is more sun-sensitive — and keep the
-routine simple for a day or two. Results vary between individuals.
+SPF 50 every morning, because freshly exfoliated skin is more sensitive to the sun.
+Keep your routine simple for a day or two and pause strong acids or retinoids until we
+say. Results vary between individuals.
+
+## Questions we are often asked
+
+### Is it the same as a chemical peel?
+
+No. This facial exfoliates the very top layer gently, with little to no downtime. A
+[chemical peel](/treatments/chemical-peel/) works deeper, may flake for a few days, and
+is chosen when there is pigment, congestion or texture to address.
+
+### Can I have it if my skin is sensitive?
+
+Often, yes, with the products adjusted. Very sensitive or recently treated skin is
+assessed first, and if exfoliation is not right for you at the moment, the
+[Hydra Glow Facial](/treatments/hydra-glow-facial/) is usually the gentler choice.
+
+### How often should I have it?
+
+Monthly suits most people. Exfoliating more often than your skin can handle does more
+harm than good, so we will set the rhythm with you.

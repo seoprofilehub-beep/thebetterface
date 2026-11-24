@@ -1,7 +1,7 @@
 ---
 title: "PRP (Platelet-Rich Plasma)"
-seoTitle: "PRP Treatment | Skin & Scalp Rejuvenation | The Better Face"
-metaDescription: "Platelet-rich plasma from your own blood, used to support skin renewal and hair-restoration programs. Assessed first at The Better Face."
+seoTitle: "PRP Treatment in Alabang | Skin & Hair | The Better Face"
+metaDescription: "PRP (platelet-rich plasma) in Alabang, prepared from your own blood to support skin renewal and hair-restoration plans. Screened by a clinician first."
 group: "Skin"
 category: "Aesthetics"
 summary: "Uses platelet-rich plasma prepared from your own blood to support skin renewal, and to complement scalp and hair-restoration programs."
@@ -39,22 +39,52 @@ photos:
 
 ## What it actually does
 
-We take a small sample of your blood and separate out the platelet-rich plasma —
-the fraction rich in the growth factors your body already uses to repair itself.
-That plasma is then used across the treatment area to support skin renewal, or as
-part of a scalp and hair-restoration plan.
+We take a small sample of your blood and separate out the platelet-rich plasma, the
+part rich in the growth factors your body already uses to repair itself. That plasma is
+then applied across the treatment area to support skin renewal, or used as part of a
+scalp and hair-restoration plan.
 
-Because it comes from you, there is nothing foreign introduced. It is a support to a
-plan rather than a one-off fix, and it works best alongside the rest of your program.
+Because it comes from you, nothing foreign is introduced. It supports a plan rather than
+working as a one-off fix, and it does best alongside the rest of your program.
+
+## Who it is for
+
+On the face, skin that looks tired or has early changes in texture. On the scalp, early
+thinning as part of a wider hair plan, alongside treatments such as
+[PDRN](/treatments/hair-growth-pdrn/) or [exosomes](/treatments/hair-regrowth-exosomes/).
+It also suits people who prefer a treatment based on their own blood.
 
 ## What to expect
 
-A blood draw, a short preparation, then the treatment. Expect mild redness — and
-occasionally light bruising — for a day or two. Results build gradually over a course
-rather than appearing after a single session.
+A blood draw, a short preparation while the sample is spun, then the treatment. The
+whole visit takes around 45 to 60 minutes. Expect mild redness, and occasionally light
+bruising, for a day or two. Results build gradually over a short course of sessions
+spaced weeks apart, rather than after a single visit.
 
 ## Before we treat
 
-We screen your history at consultation. Some medications and blood conditions make
+We screen your history at the consultation. Some medications and blood conditions make
 PRP unsuitable, and we would rather find that out before your appointment than on the
-day.
+day. Tell us about blood thinners, anti-inflammatory painkillers and any blood disorder.
+
+## Aftercare
+
+Avoid washing or applying make-up to the area for the rest of the day, skip intense
+exercise, saunas and alcohol for 24 hours, and wear SPF 50 on the face.
+
+## Questions we are often asked
+
+### Is PRP the same as a "vampire facial"?
+
+That is a popular name for PRP on the face, usually combined with microneedling. The
+principle is the same: your own plasma is used to support skin renewal.
+
+### How many sessions will I need?
+
+Usually a short course spaced several weeks apart, followed by maintenance if the
+results suit you. We set the number at your consultation.
+
+### Does PRP help hair loss?
+
+It can support a hair plan for early to moderate thinning where follicles are still
+active. It is not a cure for baldness, and we assess your scalp before recommending it.

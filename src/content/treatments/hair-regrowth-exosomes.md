@@ -1,7 +1,7 @@
 ---
 title: "Exosome Hair Regrowth (Needle-Free)"
-seoTitle: "Exosome Hair Regrowth · Needle-Free | The Better Face"
-metaDescription: "Topical, needle-free exosome scalp care to support a healthier scalp and the look of thinning hair, as part of a regrowth plan. The Better Face."
+seoTitle: "Needle-Free Exosome Hair Treatment, Alabang | The Better Face"
+metaDescription: "Needle-free exosome scalp treatment in Alabang to support a healthier scalp and the look of thinning hair, as part of a regrowth plan. Assessed first."
 group: "Hair"
 category: "Hair Restoration"
 summary: "Topical, needle-free exosome scalp care that supports a healthier scalp environment and the appearance of thinning hair — no injections, no microneedling."
@@ -40,26 +40,51 @@ photos:
 ## What it actually does
 
 Exosome-based products are applied **topically** to the scalp to support a healthier
-environment around the follicle — the conditions in which existing hair is more likely
-to hold and thicken. It is designed to complement a hair-regrowth program rather than
+environment around the follicle, the conditions in which existing hair is more likely to
+hold and thicken. It is designed to complement a hair-regrowth program rather than
 replace the rest of it.
 
-We keep this treatment needle-free by design: the exosomes are applied to the surface,
+We keep this treatment needle-free by design. The exosomes are applied to the surface,
 never injected or microneedled. If a plan calls for stimulation, that is a separate,
-clearly-explained step.
+clearly explained step.
 
 We assess the scalp and the pattern of thinning first, because the treatment supports
 follicles that are still active. It cannot bring back hair where the follicle is no
 longer there.
 
+## Who it is for
+
+Early to moderate thinning you want to slow, and anyone who wants a scalp treatment
+without needles. It also works alongside other parts of a hair plan, such as
+[PDRN](/treatments/hair-growth-pdrn/) or [PRP](/treatments/prp/).
+
 ## What to expect
 
-A course over several months, delivered as part of a plan we set with you. Any change
-is gradual and is measured against where you started — we take that starting point
-seriously so progress is honest, not flattering photography.
+Sessions of 45 to 60 minutes, as a course over several months, delivered to a plan we
+set with you. The scalp may feel mildly sensitive afterwards. Any change is gradual and
+is measured against where you started. We take that starting point seriously, so
+progress is honest rather than flattering photography.
 
 ## What we will not say
 
-We do not promise regrowth, and we are wary of anyone who does. What we will give you
-is a realistic view of what is likely, and a plan we will adjust as we see how your
-scalp responds.
+We do not promise regrowth, and we are wary of anyone who does. What we will give you is
+a realistic view of what is likely, and a plan we adjust as we see how your scalp
+responds.
+
+## Questions we are often asked
+
+### What are exosomes?
+
+Exosomes are tiny particles that cells use to send signals to one another. In hair care,
+exosome products are used to support the scalp environment. Research is still developing,
+which is one more reason we talk about support rather than guarantees.
+
+### Is there any downtime?
+
+No. Because nothing is injected, you can go back to your day straight away. We may ask
+you to wait a few hours before washing your hair.
+
+### How do I know if my thinning is treatable?
+
+That is what the assessment is for. If follicles are still active, there is something to
+support. If they have gone, we will tell you honestly.

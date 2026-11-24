@@ -1,7 +1,7 @@
 ---
 title: "Radio Frequency (RF)"
-seoTitle: "Radio Frequency Skin Tightening | The Better Face"
-metaDescription: "Radio frequency skin tightening and contouring for the face or body, non-invasively, with suitability assessed first. The Better Face."
+seoTitle: "Radio Frequency Skin Tightening in Alabang | The Better Face"
+metaDescription: "Radio frequency skin tightening in Alabang for mild laxity on the face or body. Comfortable, non-invasive and no downtime. Suitability assessed first."
 group: "Wellness"
 category: "Body"
 summary: "Non-invasive radio frequency that warms the deeper layers of skin to support tightening and gentle contouring, on the face or body."
@@ -39,23 +39,47 @@ photos:
 
 ## What it actually does
 
-Radio frequency delivers controlled heat into the deeper layers of the skin, which
-is used to support tightening and improve the appearance of localised areas on the
-face or body. It is non-invasive — no surgery, no needles, no downtime, just warm
-skin for a little while after.
+Radio frequency (RF) delivers controlled heat into the deeper layers of the skin. That
+heat is used to support tightening and improve the look of localised areas on the face
+or body. It is non-invasive: no surgery, no needles and no downtime, just warm skin for a
+little while afterwards.
 
-It works on mild laxity and gentle contouring. It is not a substitute for weight loss
-or for surgery, and we will be honest at consultation about which of those your goal
-really needs.
+It works on mild laxity and gentle contouring. It is not a substitute for weight loss or
+surgery, and we will be honest at the consultation about which of those your goal really
+needs.
+
+## Who it is for
+
+Mild skin laxity on the face, neck or body, and localised areas you would like gently
+firmed or contoured. It also suits anyone who wants a comfortable, relaxing treatment
+with nothing to recover from.
 
 ## What to expect
 
-A comfortable, warming session, usually delivered as a short course spaced across
-weeks. Results build gradually as the tissue responds, rather than appearing after a
-single visit.
+Sessions of 30 to 45 minutes per area, usually as a short course spaced weekly. It feels
+warm and comfortable. Results build gradually as the tissue responds, rather than after
+a single visit, and a maintenance session every so often helps hold them.
 
-## Who it suits
+## Who should not have it
 
-Best for someone with a specific area and realistic expectations. We assess the area
-first and tell you whether RF is the right tool — or whether Exilis, HIFU or another
-approach would serve you better.
+Implants, pacemakers or metal in the treatment area, pregnancy, and active infection all
+rule it out. Significant laxity is better served by other options, and we will tell you
+which.
+
+## Questions we are often asked
+
+### RF, HIFU or Exilis?
+
+[HIFU](/treatments/hifu/) works deeper and suits lifting along the jawline, usually in
+one session. RF works more superficially over a course, with no discomfort.
+[Exilis](/treatments/exilis/) is a radio-frequency device designed for both face and body
+contouring. We will recommend one based on your skin and goal.
+
+### When will I see a difference?
+
+Some people notice firmer-looking skin soon after a session. The main change builds over
+the course as collagen responds.
+
+### Can I go back to work after?
+
+Yes. You may look slightly flushed for a short while. There is nothing else to hide.
