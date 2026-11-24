@@ -12,7 +12,7 @@ import { getCollection } from 'astro:content';
 // API is unreachable during a build, the section simply hides. The live list
 // is on /journal/ (server-rendered).
 // Only full guides (see isIndexable) — the homepage's links carry the most weight.
-import { fetchPosts, fmtDate, isIndexable } from '../lib/blog';
+import { fetchPosts, fmtDate, isIndexable, coverOnError } from '../lib/blog';
 const posts = (await fetchPosts('?limit=20')).posts.filter(isIndexable).slice(0, 3);
 
 const treatmentNames = (await getCollection('treatments', ({ data }) => !data.draft))
@@ -215,7 +215,7 @@ const hoursLine = `${open.days} · ${open.open} – ${open.close}`;
           {posts.map((p, i) => (
             <a class="jcard" href={`/journal/${p.slug}/`} data-reveal data-reveal-delay={String(i)}>
               {p.coverImage && (
-                <span class="jcard__media"><img src={p.coverImage} alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <span class="jcard__media"><img src={p.coverImage} onerror={coverOnError(p)} alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
               )}
               <span class="jcard__meta">
                 <span class="numeral">{String(i + 1).padStart(2, '0')}</span>

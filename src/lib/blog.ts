@@ -122,5 +122,34 @@ export function relatedFor(p: Pick<PostSummary, 'related' | 'title' | 'slug'>): 
   return [...new Set(ids)].slice(0, 4);
 }
 
+/** Hero photo of each treatment page (matches `image:` in its frontmatter). */
+const TREATMENT_IMG: Record<string, string> = {
+  'barbie-slimming-arms': '/img/t-barbie-arms.jpg',
+  'chemical-peel': '/img/t-chemical-peel.jpg',
+  'co2-fractional-laser': '/img/t-co2-laser.jpg',
+  'exilis': '/img/t-exilis.jpg',
+  'glutathione-iv-drip': '/img/t-glutathione-iv.jpg',
+  'hair-growth-pdrn': '/img/t-hair-pdrn.jpg',
+  'hair-regrowth-exosomes': '/img/t-hair-exosomes.jpg',
+  'hifu': '/img/t-hifu.jpg',
+  'melasma-treatment': '/img/t-melasma.jpg',
+  'prp': '/img/t-prp.jpg',
+  'radio-frequency': '/img/rf-1.jpg',
+  'scalp-anti-dandruff': '/img/t-scalp-dandruff.jpg',
+  'warts-removal': '/img/t-warts-removal.jpg',
+};
+
+/** A local image to show when a post's uploaded cover can't be loaded (e.g. the
+ *  API's upload storage was wiped): the photo of the treatment the post is
+ *  about, else a general clinic shot. */
+export function coverFallback(p: Pick<PostSummary, 'related' | 'title' | 'slug'>): string {
+  const t = relatedFor(p).find((s) => TREATMENT_IMG[s]);
+  return t ? TREATMENT_IMG[t] : '/img/f-skin.jpg';
+}
+
+/** `onerror` handler that swaps a broken cover for its fallback (once). */
+export const coverOnError = (p: Pick<PostSummary, 'related' | 'title' | 'slug'>) =>
+  `this.onerror=null;this.src='${coverFallback(p)}'`;
+
 export const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric' });

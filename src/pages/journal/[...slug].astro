@@ -9,7 +9,7 @@ import TreatmentCard from '../../components/TreatmentCard.astro';
 import { site, messengerLink } from '../../site.config';
 import MessengerIcon from '../../components/MessengerIcon.astro';
 import { getEntry } from 'astro:content';
-import { fetchPost, fetchPosts, renderMarkdown, fmtDate, isIndexable, metaDescriptionFor, seoTitleFor, relatedFor } from '../../lib/blog';
+import { fetchPost, fetchPosts, renderMarkdown, fmtDate, isIndexable, metaDescriptionFor, seoTitleFor, relatedFor, coverOnError } from '../../lib/blog';
 
 const slug = String(Astro.params.slug || '').replace(/\/$/, '');
 const post = await fetchPost(slug);
@@ -77,7 +77,7 @@ const description = metaDescriptionFor(post);
     <!-- ══════════════ COVER (set in the editor) ══════════════ -->
     {post.coverImage && (
       <figure class="cover wrap" data-reveal>
-        <img src={post.coverImage} alt={post.title} width="1200" height="675" fetchpriority="high" decoding="async" />
+        <img src={post.coverImage} onerror={coverOnError(post)} alt={post.title} width="1200" height="675" fetchpriority="high" decoding="async" />
       </figure>
     )}
 
