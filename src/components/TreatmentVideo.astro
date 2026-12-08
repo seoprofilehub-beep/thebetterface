@@ -25,11 +25,13 @@ const {
   playLabel = 'Play walkthrough',
 } = Astro.props;
 
-function toEmbed(url?: string): { type: 'iframe' | 'file'; src: string } | null {
+// YouTube plays with its own controls off (controls=0) and is driven through
+// the IFrame postMessage API by our play/pause and sound buttons.
+function toEmbed(url?: string): { type: 'youtube' | 'iframe' | 'file'; src: string } | null {
   if (!url) return null;
   if (/\.(mp4|webm|mov)(\?|#|$)/i.test(url)) return { type: 'file', src: url };
   let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
-  if (m) return { type: 'iframe', src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0` };
+  if (m) return { type: 'youtube', src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&controls=0&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&modestbranding=1&enablejsapi=1` };
   m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (m) return { type: 'iframe', src: `https://player.vimeo.com/video/${m[1]}?autoplay=1&title=0&byline=0` };
   return { type: 'iframe', src: url };
@@ -51,10 +53,23 @@ const posterSrc = poster;
           {posterSrc
             ? <img class="tv__poster" src={posterSrc} alt="" width="1280" height="720" loading="lazy" decoding="async" />
             : <div class="tv__poster tv__poster--ph" aria-hidden="true"></div>}
+          {/* Sits over the player once it starts: takes every click/hover so
+              YouTube never shows its title bar or overlays; a click toggles play. */}
+          <div class="tv__cover" aria-hidden="true"></div>
           <button type="button" class="tv__play" aria-label={playLabel} data-ev="video_play" data-loc="treatment">
             <span class="tv__play-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
             <span class="tv__play-label">{playLabel}</span>
           </button>
+          <div class="tv__ctrls">
+            <button type="button" class="tv__c" data-tv-pp aria-label="Pause">
+              <svg class="tv__i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+              <svg class="tv__i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            </button>
+            <button type="button" class="tv__c" data-tv-snd aria-label="Mute">
+              <svg class="tv__i-on" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+              <svg class="tv__i-off" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg>
+            </button>
+          </div>
         </div>
       ) : (
         <div class="tv__player tv__player--soon">
@@ -77,25 +92,95 @@ const posterSrc = poster;
     (function () {
       document.querySelectorAll('.tv__player[data-embed-src]').forEach(function (p) {
         var btn = p.querySelector('.tv__play');
+        var pp = p.querySelector('[data-tv-pp]');
+        var snd = p.querySelector('[data-tv-snd]');
         if (!btn) return;
-        btn.addEventListener('click', function () {
-          var type = p.getAttribute('data-embed-type');
+        var type = p.getAttribute('data-embed-type');
+        var el = null, playing = false, muted = false, loadTimer = 0, pingTimer = 0;
+
+        // Reflect the player state on the wrapper; CSS shows/hides the rest.
+        function render() {
+          p.classList.toggle('is-playing', playing);
+          p.classList.toggle('is-muted', muted);
+          if (pp) pp.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+          if (snd) snd.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+        }
+        function loaded() { clearTimeout(loadTimer); p.classList.remove('is-loading'); }
+
+        // YouTube IFrame API over postMessage (no extra script to load).
+        function yt(func) {
+          if (el && el.contentWindow) el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
+        }
+        window.addEventListener('message', function (e) {
+          if (!el || type !== 'youtube' || e.source !== el.contentWindow) return;
+          var d; try { d = JSON.parse(e.data); } catch (_) { return; }
+          clearInterval(pingTimer);
+          var info = d.info, state;
+          if (d.event === 'onStateChange') state = info;
+          else if (info && typeof info === 'object') {
+            if (typeof info.playerState === 'number') state = info.playerState;
+            if (typeof info.muted === 'boolean') muted = info.muted;
+          }
+          // 1 playing, 3 buffering, 2 paused, 0 ended, -1/5 not started
+          if (typeof state === 'number') {
+            if (state === 1 || state === 3) { playing = true; loaded(); p.classList.remove('is-ended'); }
+            else if (state === 2 || state === 0) { playing = false; loaded(); }
+            if (state === 0) p.classList.add('is-ended');
+          }
+          render();
+        });
+
+        // Update the buttons straight away; player events confirm or correct it.
+        function play() {
+          p.classList.remove('is-ended');
+          if (type === 'file') el.play(); else yt('playVideo');
+          playing = true; render();
+        }
+        function pause() {
+          if (type === 'file') el.pause(); else yt('pauseVideo');
+          playing = false; render();
+        }
+        function toggle() { if (playing) pause(); else play(); }
+
+        function start() {
           var src = p.getAttribute('data-embed-src');
-          var el;
           if (type === 'file') {
             el = document.createElement('video');
-            el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
-            el.className = 'tv__media';
+            el.src = src; el.autoplay = true; el.playsInline = true;
+            el.addEventListener('play', function () { playing = true; loaded(); p.classList.remove('is-ended'); render(); });
+            el.addEventListener('pause', function () { playing = false; render(); });
+            el.addEventListener('ended', function () { playing = false; p.classList.add('is-ended'); render(); });
+            el.addEventListener('volumechange', function () { muted = el.muted; render(); });
           } else {
             el = document.createElement('iframe');
-            el.src = src; el.className = 'tv__media';
+            el.src = type === 'youtube' ? src + '&origin=' + encodeURIComponent(location.origin) : src;
             el.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; fullscreen; picture-in-picture');
             el.setAttribute('allowfullscreen', '');
             el.setAttribute('title', 'Treatment walkthrough');
+            if (type === 'youtube') el.addEventListener('load', function () {
+              // Ask the player to start sending state events.
+              var n = 0;
+              pingTimer = setInterval(function () {
+                if (++n > 40) return clearInterval(pingTimer);
+                el.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+              }, 250);
+            });
           }
-          p.innerHTML = '';
-          p.classList.add('is-playing');
-          p.appendChild(el);
+          el.className = 'tv__media tv__media--' + type;
+          p.insertBefore(el, p.firstChild);
+          p.classList.add('is-on', 'is-loading');
+          // If autoplay was blocked (some phones), bring the play button back.
+          loadTimer = setTimeout(function () { p.classList.remove('is-loading'); }, 4000);
+          render();
+        }
+
+        btn.addEventListener('click', function () { if (el) play(); else start(); });
+        p.querySelector('.tv__cover').addEventListener('click', toggle);
+        if (pp) pp.addEventListener('click', toggle);
+        if (snd) snd.addEventListener('click', function () {
+          muted = !muted;
+          if (type === 'file') el.muted = muted; else yt(muted ? 'mute' : 'unMute');
+          render();
         });
       });
     })();
@@ -115,7 +200,47 @@ const posterSrc = poster;
   .tv__player::after{content:'';position:absolute;inset:0;background:rgba(11,79,89,.34);pointer-events:none}
   /* :global — the player element is created by the click script, so it carries no scoped-style attribute */
   .tv__player :global(.tv__media){position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .tv__player :global(.tv__media--file){object-fit:contain;background:#000}
+  /* YouTube draws its title bar along the top and its logo along the bottom of
+     the frame. The iframe runs 64px taller at each end so those strips fall
+     outside the clipped player; the picture itself stays fully in view. It
+     never receives the mouse (the cover takes it), so the overlays stay hidden. */
+  .tv__player :global(.tv__media--youtube){top:-64px;height:calc(100% + 128px);pointer-events:none}
   .tv__player.is-playing::after{display:none}
+  .tv__player.is-on:not(.is-ended) .tv__poster{display:none}
+  /* at the end, the poster returns over the frame to hide YouTube's end screen */
+  .tv__player.is-ended .tv__poster{position:relative}
+
+  /* click layer over the playing video (YouTube / self-hosted only; Vimeo keeps its own controls) */
+  .tv__cover{display:none;position:absolute;inset:0;z-index:1;cursor:pointer}
+  .tv__player.is-on:not([data-embed-type="iframe"]) .tv__cover{display:block}
+  .tv__player.is-on .tv__play{z-index:2}
+  .tv__player.is-on .tv__play-label{display:none}
+  .tv__player.is-playing .tv__play,.tv__player.is-loading .tv__play{display:none}
+  .tv__player.is-on[data-embed-type="iframe"] .tv__play{display:none}
+
+  /* our controls: play/pause + sound */
+  .tv__ctrls{
+    display:none;position:absolute;left:var(--s2);bottom:var(--s2);z-index:3;gap:.5rem;
+    opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s
+  }
+  .tv__player.is-on:not([data-embed-type="iframe"]) .tv__ctrls{display:flex}
+  .tv__player:not(.is-playing) .tv__ctrls,.tv__player:hover .tv__ctrls,.tv__ctrls:focus-within{opacity:1;transform:none}
+  @media (hover:none){ .tv__ctrls{opacity:1;transform:none} }
+  .tv__c{
+    width:42px;height:42px;display:grid;place-items:center;border-radius:50%;cursor:pointer;padding:0;
+    background:rgba(8,46,52,.55);border:1px solid rgba(247,244,238,.5);backdrop-filter:blur(4px);
+    transition:background-color .25s,border-color .25s
+  }
+  .tv__c svg{width:18px;height:18px;fill:none;stroke:var(--ivory);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tv__c .tv__i-pause,.tv__c .tv__i-play,.tv__c .f{fill:var(--ivory);stroke:none}
+  .tv__c:hover{background:var(--champagne);border-color:var(--champagne)}
+  .tv__c:hover svg{stroke:var(--deep-teal)}
+  .tv__c:hover .tv__i-pause,.tv__c:hover .tv__i-play,.tv__c:hover .f{fill:var(--deep-teal)}
+  .tv__c:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}
+  .tv__i-play{margin-left:2px}
+  .tv__player.is-playing .tv__i-play,.tv__player:not(.is-playing) .tv__i-pause{display:none}
+  .tv__player.is-muted .tv__i-on,.tv__player:not(.is-muted) .tv__i-off{display:none}
 
   /* play button */
   .tv__play{

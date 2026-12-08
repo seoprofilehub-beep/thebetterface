@@ -279,7 +279,7 @@ const photos: GalleryPhoto[] = own.length ? own : [
         <span class="eyebrow">Book {d.title}</span>
         <h2 class="tbook__h">A consultation, not a sales appointment.</h2>
         <p class="lede">
-          Leave your details and we will call you back — usually the same day. Your
+          Leave your details and we will call you back within one working day. Your
           enquiry comes through with <strong>{d.title}</strong> already noted, so we
           come to the call prepared.
         </p>
@@ -290,7 +290,9 @@ const photos: GalleryPhoto[] = own.length ? own : [
         </ul>
         <div class="tbook__alt">
           <a href={messengerLink} class="btn btn--wa" data-ev="whatsapp_click" data-loc="treatment_book" target="_blank" rel="noopener"><MessengerIcon />Messenger</a>
-          <p class="tbook__tel"><span>or call <a href={telLink} data-ev="call_click" data-loc="treatment_book">{site.phoneDisplay}</a></span></p>
+          {/* Digits live in the header and footer; this band sits above the
+              footer, so it links to call without repeating the number. */}
+          <p class="tbook__tel"><span><a href={telLink} data-ev="call_click" data-loc="treatment_book">or call the clinic</a></span></p>
         </div>
       </div>
 

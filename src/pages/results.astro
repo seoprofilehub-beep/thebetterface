@@ -10,15 +10,73 @@
 // separately restricts before/after imagery in paid ads regardless of local law.
 //
 // Publishing a gallery before your regulatory adviser has signed off is a real
-// risk to the clinic, not a theoretical one. So the grid below is deliberately
-// empty and the page instead states what we can evidence. Turn it on by filling
-// `cases` once you have: (1) written, specific, revocable photographic consent
-// per client, (2) sign-off that the imagery is compliant, (3) standardised
-// capture — same lighting, same distance, same lens, no retouching.
+// risk to the clinic, not a theoretical one. So the gallery below ships as a
+// LAYOUT ONLY: the cards, labels and captions are final, but each image slot is
+// an explicit "photograph to follow" placeholder and no card claims a session
+// count, an interval or an outcome until a real pair is dropped in.
+//
+// Drop photographs in only once you have: (1) written, specific, revocable
+// photographic consent per client, (2) sign-off that the imagery is compliant,
+// (3) standardised capture — same lighting, same distance, same lens, no
+// retouching. See "HOW TO PUBLISH A CASE" below for exactly where they go.
 // ============================================================================
 import Base from '../layouts/Base.astro';
 
-const cases: { treatment: string; sessions: string; interval: string; before: string; after: string; note: string }[] = [];
+// ---------------------------------------------------------------------------
+// HOW TO PUBLISH A CASE  (the layout below is already final — only data changes)
+// Full guide, including how to shoot and name the files: /RESULTS-PHOTOS.md
+//
+//  1. Save the pair into /public/img/results/ — shoot 4:5 (e.g. 1200 × 1500)
+//     so the two photographs line up side by side.
+//  2. Fill `before` and `after` with their paths, e.g.
+//     before: '/img/results/acne-01-before.jpg'
+//  3. Fill `sessions`, `interval` and `note` for that case.
+//
+// A card with BOTH paths filled renders the photographs and its caption line.
+// A card with either left empty renders a labelled placeholder and says so —
+// it never invents a session count, an interval or a claim. Add or remove
+// cards by editing this array; nothing else on the page needs touching.
+// ---------------------------------------------------------------------------
+type Case = {
+  treatment: string;   // what was treated
+  sessions: string;    // e.g. '3 sessions'        — only shown once live
+  interval: string;    // e.g. '10 weeks'          — only shown once live
+  before: string;      // '/img/results/…'         — empty = placeholder
+  after: string;       // '/img/results/…'         — empty = placeholder
+  note: string;        // one honest sentence      — only shown once live
+};
+
+const cases: Case[] = [
+  {
+    treatment: 'Hair regrowth — exosome therapy',
+    // TODO CLINIC: confirm and fill these two. Left empty on purpose — the
+    // caption below prints only the parts that are filled in, so an unconfirmed
+    // session count is never guessed at.
+    sessions: '',
+    interval: '',
+    before: '/img/results/hair-exosomes-01-before.jpg',
+    after: '/img/results/hair-exosomes-01-after.jpg',
+    note: 'Diffuse thinning along the part line, treated with exosome scalp therapy.',
+  },
+  {
+    treatment: 'Scalp & dandruff treatment',
+    sessions: '',   // TODO CLINIC — as above
+    interval: '',   // TODO CLINIC — as above
+    before: '/img/results/scalp-dandruff-01-before.jpg',
+    after: '/img/results/scalp-dandruff-01-after.jpg',
+    note: 'Flaking and scaling on the scalp, treated with our anti-dandruff protocol.',
+  },
+];
+
+const isLive = (c: Case) => Boolean(c.before && c.after);
+const liveCount = cases.filter(isLive).length;
+
+// Caption line, built from whatever is actually confirmed. A case with no
+// session count or interval on file simply says less — it never guesses.
+const captionOf = (c: Case) =>
+  [c.sessions, c.interval && `photographs ${c.interval} apart`, 'unretouched']
+    .filter(Boolean)
+    .join(' · ');
 
 const standards = [
   { t: 'Written consent, per image', d: 'Specific, revocable, and on file. A signed treatment form is not consent to publish a photograph.' },
@@ -65,36 +123,70 @@ const standards = [
         <h2>Treatment results</h2>
       </div>
 
-      {cases.length === 0 ? (
-        <div class="empty">
-          <p class="empty__h">This gallery is not live yet.</p>
-          <p class="empty__p">
-            We are completing consent and compliance review before publishing
-            before-and-after imagery. Until that is done, ask to see results in
-            person at your consultation — we will show you cases relevant to your
-            skin, with the client's permission.
-          </p>
-          <a href="/contact/" class="btn btn--primary" data-ev="book_click" data-loc="results">Book Free Consultation</a>
-          {/* DEVELOPER NOTE — populate `cases` only after regulatory sign-off.
-              See the comment at the top of this file. */}
-        </div>
-      ) : (
-        <div class="grid g-2 g-3">
-          {cases.map((c) => (
-            <figure class="case">
-              <div class="case__pair">
-                <img src={c.before} alt={`Before ${c.treatment}`} width="400" height="500" loading="lazy" />
-                <img src={c.after} alt={`After ${c.treatment}`} width="400" height="500" loading="lazy" />
-              </div>
-              <figcaption>
-                <strong>{c.treatment}</strong>
-                <span>{c.sessions} · photographs {c.interval} apart · unretouched</span>
-                <p>{c.note}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+      <p class="gal__intro">
+        Each pair below shows the same area of the same client, photographed once
+        before treatment and again after. Every image is published unretouched —
+        no smoothing, no filters, no colour grading — and only with that client's
+        written permission.
+      </p>
+
+      {liveCount === 0 && (
+        <p class="gal__pending">
+          <span class="gal__pending-k">Coming soon</span>
+          Our first consented pairs are being prepared and will appear here as
+          they clear review. In the meantime, ask to see cases relevant to your
+          skin at your consultation — we will show you real ones in person.
+        </p>
       )}
+
+      <div class="grid g-2 gal">
+        {cases.map((c) => (
+          <figure class="case">
+            <div class="case__pair">
+              {isLive(c) ? (
+                <>
+                  <div class="case__slot">
+                    <img src={c.before} alt={`${c.treatment} — before treatment`} width="400" height="500" loading="lazy" decoding="async" />
+                    <span class="case__tag">Before</span>
+                  </div>
+                  <div class="case__slot">
+                    <img src={c.after} alt={`${c.treatment} — after treatment`} width="400" height="500" loading="lazy" decoding="async" />
+                    <span class="case__tag">After</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div class="case__ph">
+                    <span class="case__ph-k">Before</span>
+                    <span class="case__ph-t">Photograph to follow</span>
+                  </div>
+                  <div class="case__ph">
+                    <span class="case__ph-k">After</span>
+                    <span class="case__ph-t">Photograph to follow</span>
+                  </div>
+                </>
+              )}
+            </div>
+            <figcaption>
+              <strong>{c.treatment}</strong>
+              {isLive(c) ? (
+                <span>{captionOf(c)}</span>
+              ) : (
+                <span class="case__wait">Awaiting consented photographs</span>
+              )}
+              {isLive(c) && c.note && <p>{c.note}</p>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="gal__cta">
+        <p class="gal__cta-p">
+          Want to see what is realistic for your skin? We will show you relevant
+          cases, and tell you honestly what they do and do not predict for you.
+        </p>
+        <a href="/contact/" class="btn btn--primary" data-ev="book_click" data-loc="results">Book Free Consultation</a>
+      </div>
     </div>
   </section>
 
@@ -126,20 +218,53 @@ const standards = [
 
   .cat-head{padding-bottom:var(--s2);border-bottom:1px solid rgba(11,79,89,.16);margin-bottom:var(--s4)}
 
-  .empty{background:var(--surface-raised);border:1px solid var(--line);
-    padding:clamp(var(--s4),5vw,var(--s6)) clamp(var(--s2),5vw,var(--s6));text-align:center}
-  .empty__h{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--deep-teal);margin-inline:auto}
-  .empty__p{margin:var(--s2) auto var(--s4);max-width:52ch;font-size:.9375rem;line-height:1.8;color:var(--text-muted)}
-  .empty__d{margin:var(--s4) auto 0;max-width:56ch}
-  .empty__d code{font-family:ui-monospace,monospace;color:var(--deep-teal)}
+  /* ── gallery intro + pending notice ── */
+  .gal__intro{max-width:62ch;font-size:.9375rem;line-height:1.85;color:var(--text-muted)}
+  .gal__pending{
+    margin-top:var(--s3);padding:var(--s3);max-width:62ch;
+    background:var(--surface-raised);border:1px solid var(--line);border-left:3px solid var(--accent,var(--champagne));
+    font-size:.875rem;line-height:1.8;color:var(--text-muted)
+  }
+  .gal__pending-k{
+    display:block;margin-bottom:.4rem;
+    font-size:.5625rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--deep-teal)
+  }
+  .gal{margin-top:var(--s4)}
 
+  /* ── case card ── */
   .case{margin:0;background:var(--surface-raised);border:1px solid var(--line)}
   .case__pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
-  .case__pair img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .case__slot{position:relative}
+  .case__slot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .case__tag{
+    position:absolute;left:.5rem;top:.5rem;padding:.3rem .55rem;
+    font-size:.5rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    background:var(--ivory);color:var(--deep-teal)
+  }
+
+  /* Placeholder slot — holds the exact shape the photograph will take. */
+  .case__ph{
+    display:grid;align-content:center;justify-items:center;gap:.45rem;
+    aspect-ratio:4/5;padding:var(--s2);text-align:center;
+    background:
+      repeating-linear-gradient(135deg,transparent 0 9px,rgba(11,79,89,.045) 9px 18px),
+      var(--light-teal,#dceeef)
+  }
+  .case__ph-k{font-size:.5625rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--deep-teal)}
+  .case__ph-t{font-size:.6875rem;line-height:1.5;color:var(--text-muted);max-width:14ch}
+
   .case figcaption{padding:var(--s3)}
   .case figcaption strong{display:block;font-size:.875rem;color:var(--deep-teal)}
-  .case figcaption span{display:block;font-size:.6875rem;color:var(--text-muted);margin:.3rem 0 .6rem}
-  .case figcaption p{font-size:.8125rem;line-height:1.75;color:var(--text-muted)}
+  .case figcaption span{display:block;font-size:.6875rem;color:var(--text-muted);margin:.3rem 0 0}
+  .case figcaption p{margin-top:.6rem;font-size:.8125rem;line-height:1.75;color:var(--text-muted)}
+  .case__wait{font-style:italic;opacity:.85}
+
+  /* ── gallery CTA ── */
+  .gal__cta{
+    margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between
+  }
+  .gal__cta-p{max-width:52ch;font-size:.875rem;line-height:1.8;color:var(--text-muted)}
 
   .honest{max-width:46rem}
   .honest h2{margin:.5rem 0 var(--s2)}
